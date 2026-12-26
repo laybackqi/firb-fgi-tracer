@@ -126,3 +126,35 @@ This is a screening tool, not legal advice. It applies the jurisdictional rules 
 Casper Chen: PRC-qualified lawyer (Legal Professional Qualification, Class A), LLM (UNSW Sydney). The legal research and rules are the author's. The code was written with an AI coding assistant (Claude), under the author's direction and review.
 
 Licensed under the [MIT License](LICENSE).
+
+## Run it on your own computer
+
+The online app goes to sleep after a while without visitors. If it shows "This app has gone to sleep", click the button to wake it up; that takes about a minute. You can also run the same app on your own computer.
+
+1. Install [Python](https://www.python.org/downloads/) 3.11 or newer, and [Git](https://git-scm.com/downloads).
+2. Open a terminal and run these lines one at a time:
+
+```bash
+git clone https://github.com/laybackqi/firb-fgi-tracer.git
+cd firb-fgi-tracer
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt -e .
+streamlit run app.py
+```
+
+On Windows, use `python` instead of `python3`, and `.venv\Scripts\activate` instead of `source .venv/bin/activate`.
+
+3. The app opens in your browser at http://localhost:8501. To stop it, press Ctrl+C in the terminal. Next time, you only need `cd firb-fgi-tracer`, the activate line and `streamlit run app.py`.
+
+No Git? Click the green **Code** button on this page, choose **Download ZIP**, unzip it, and start from the `cd` line.
+
+### Using your own API key
+
+The basic reader needs no key and sends nothing anywhere. For the advanced reader:
+
+1. Get an API key from an OpenAI-compatible service, such as DeepSeek, Qwen (Alibaba Cloud Model Studio) or OpenAI.
+2. In the app, open **Advanced reader · your own API key** under "0 · Start from a text summary".
+3. Choose the service, check the base URL and model name against your provider's current list, and paste your key.
+
+The key is kept only for that browser session and is not saved to disk. When you run the app on your own computer, your text goes straight from your computer to the service you chose.
